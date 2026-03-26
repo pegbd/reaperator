@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+
+# ─────────────────────────────────────────────────────────────────────────────
+# MCP server image
+# ─────────────────────────────────────────────────────────────────────────────
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install uv
+RUN pip install --no-cache-dir uv
+
+# Copy project definition and source
+COPY pyproject.toml ./
+COPY mcp-server/src ./mcp-server/src/
+
+# Install production dependencies
+RUN uv sync --no-dev
+
+VOLUME ["/reaperator/io/output"]
+
+CMD ["uv", "run", "python", "-m", "reaperator.server"]
