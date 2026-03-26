@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+THIRD-PARTY SOFTWARE NOTICE
+
+REAPER is proprietary software developed and owned by Cockos Incorporated.
+REAPER is NOT covered by the MIT license above. Users of this project are
+solely responsible for obtaining a valid REAPER license from reaper.fm before
+using, deploying, or running any portion of this project that involves REAPER.
+This project does not grant any rights to REAPER itself.

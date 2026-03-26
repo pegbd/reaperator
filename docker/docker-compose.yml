@@ -1,0 +1,25 @@
+services:
+  mcp-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.mcp
+    env_file:
+      - ../mcp-server/.env
+    ports:
+      - "${MCP_SERVER_PORT:-8000}:8000"
+    volumes:
+      - reaper_output:/reaperator/io/output
+    depends_on:
+      - reaper
+    restart: unless-stopped
+
+  reaper:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - reaper_output:/reaperator/io/output
+    restart: unless-stopped
+
+volumes:
+  reaper_output:
